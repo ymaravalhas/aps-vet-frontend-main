@@ -1,0 +1,425 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-blue: #3B4B99;
+    --dark-blue: #2c3872;
+    --light-grey: #f4f7f6;
+    --text-color: #333;
+    --text-color-light: #f1f5f9;
+    --border-color: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-grey);
+    color: var(--text-color);
+}
+
+.container {
+    display: flex;
+}
+
+/* --- Barra Lateral --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--primary-blue);
+    color: var(--text-color-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 2.5rem;
+}
+
+.sidebar-header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+}
+
+.sidebar-header h2 {
+    font-weight: 600;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: var(--text-color-light);
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar-nav li.active a, .sidebar-nav li a:hover {
+    background-color: var(--dark-blue);
+}
+
+.sidebar-nav li i {
+    font-size: 1.2rem;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem;
+    background-color: var(--dark-blue);
+    border-radius: 8px;
+}
+
+.user-initials {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: var(--primary-blue);
+    text-align: center;
+    line-height: 40px;
+    font-weight: 700;
+}
+
+.user-info a {
+    color: var(--text-color-light);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* --- Conteúdo Principal --- */
+.main-content {
+    flex: 1;
+    padding: 2rem;
+}
+
+.main-content header h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* --- Cartões de Estatísticas --- */
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.card-info p {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.card-info span {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* --- Lista de Consultas --- */
+.appointments {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.appointments h2 {
+    margin-bottom: 1rem;
+}
+
+.appointment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.appointment-item:not(:last-child) {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.patient-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.doctor-name {
+    color: #64748b;
+}
+
+.appointment-details {
+    text-align: right;
+}
+
+.date {
+    font-weight: 500;
+}
+
+.status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+
+.status.concluded {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.status.scheduled {
+    background-color: #dbeafe;
+    color: #3b82f6;
+}
+/* Estilo para o botão principal de ação */
+.btn-acao {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background-color: #3B4B99; /* Azul que eu já uso */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre o ícone e o texto */
+}
+
+.btn-acao:hover {
+    background-color: #2980b9;
+}
+
+/* --- Estilos do Modal --- */
+
+/* O fundo escuro que cobre a tela inteira */
+.modal-overlay {
+    display: none; /* Começa escondido */
+    position: fixed; /* Fica fixo na tela */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo preto semi-transparente */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Garante que fique na frente de tudo */
+}
+
+/* A caixa branca do modal */
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 500px;
+    position: relative; /* Para posicionar o botão de fechar */
+}
+
+/* Botão de fechar (o "X") */
+.modal-close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.modal-close-button:hover {
+    color: #333;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Ajustes no formulário dentro do modal (reaproveitando suas classes) */
+.modal-content .input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+.modal-content .input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+.modal-content .input-group input,
+.modal-content .input-group textarea {
+     padding: 10px; /* Reduzi um pouco o padding para o modal */
+}
+
+.btn-salvar {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #27ae60; /* Um verde para salvar */
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-salvar:hover {
+    background-color: #229954;
+}
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+/* Esconde todas as seções de conteúdo por padrão */
+.content-section {
+    display: none;
+}
+
+/* Mostra apenas a seção que tiver a classe 'active' */
+.content-section.active {
+    display: block;
+}
+
+/* Estilos para as tabelas das novas seções */
+.table-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #555;
+}
+
+tbody tr:hover {
+    background-color: #f2f2f2;
+}
+
+/* Estilos para os botões pequenos de ação na tabela */
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    background-color: #3b82f6;
+    color: white;
+}
+
+.btn-sm.btn-danger {
+    background-color: #e44d6c;
+}
+
+/* ================================== */
+/* CSS para os Ícones nos Stat Cards  */
+/* ================================== */
+
+/* Ajusta o card para alinhar o ícone e as informações lado a lado */
+.stat-cards .card {
+    display: flex;
+    align-items: center;
+    gap: 16px; /* Adiciona um espaço entre o ícone e o texto */
+}
+
+/* Estiliza o círculo colorido do ícone */
+.card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Deixa o elemento redondo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Impede que o ícone encolha */
+}
+
+/* Estiliza o ícone (a imagem) dentro do círculo */
+.card-icon i {
+    color: #fff; /* Cor do ícone (branco) */
+    font-size: 22px; /* Tamanho do ícone */
+}
+
+/* Ajustes no texto para garantir alinhamento */
+.card-info {
+    flex-grow: 1;
+}
+
+.card-info p {
+    margin: 0 0 5px 0; /* Remove margens desnecessárias */
+}
+
+.card-info span {
+    margin: 0;
+}
+

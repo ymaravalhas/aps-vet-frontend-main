@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetClinic - Cadastro</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="container">
+        <div class="form-box signup-box">
+            <img src="images/logo-animado.png" alt="Logo VetClinic" class="logo">
+            
+            <h2>Sign up</h2>
+            <p class="subtitle">Preencha seus dados abaixo e cadastre-se</p>
+            
+            <form id="signup-form">
+                <div class="input-row">
+                    <div class="input-group half-width">
+                        <input type="text" id="signup-firstname" placeholder="Primeiro nome" required>
+                    </div>
+                    <div class="input-group half-width">
+                        <input type="text" id="signup-lastname" placeholder="Sobrenome" required>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="signup-password" placeholder="Senha" required>
+                </div>
+                
+                <button type="submit" class="btn signup-btn">Criar conta</button>
+            </form>
+            
+            <p class="form-link">Já possui uma conta? <a href="index.html">Faça Login</a></p>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

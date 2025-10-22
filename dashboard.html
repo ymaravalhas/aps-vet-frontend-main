@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - VetClinic System</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo-animado.png" alt="Logo VetClinic">
+                <h2>VetClinic</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#" data-target="dashboard"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                    <li><a href="#" data-target="tutores"><i class="fas fa-users"></i> Tutores</a></li>
+                    <li><a href="#" data-target="pacientes"><i class="fas fa-paw"></i> Pacientes</a></li>
+                    <li><a href="#" data-target="medicos"><i class="fas fa-user-md"></i> Médicos</a></li>
+                    <li><a href="#" data-target="consultas"><i class="fas fa-calendar-alt"></i> Consultas</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <span class="user-initials">VS</span>
+                    <a href="#">Vitor Souza</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="dashboard" class="content-section active">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <button class="btn-acao" data-modal-target="#modalConsulta">
+                        <i class="fas fa-plus"></i> Agendar Consulta
+                    </button>
+                </div>
+
+                <section class="stat-cards">
+                    <div class="card">
+                        <div class="card-icon" style="background-color: #e44d6c;">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <div class="card-info">
+                            <p>Total Pacientes</p>
+                            <span>2</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="background-color: #3b82f6;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-info">
+                            <p>Tutores</p>
+                            <span>2</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="background-color: #22c55e;">
+                            <i class="fas fa-user-doctor"></i>
+                        </div>
+                        <div class="card-info">
+                            <p>Médicos</p>
+                            <span>2</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="background-color: #8b5cf6;">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="card-info">
+                            <p>Consultas Hoje</p>
+                            <span>0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="appointments">
+                    <h2>Próximas Consultas</h2>
+                    <div class="appointment-list">
+                        <div class="appointment-item">
+                            <div class="patient-info">
+                                <p class="patient-name">Rex</p>
+                                <p class="doctor-name">Dr. Carlos Oliveira</p>
+                            </div>
+                            <div class="appointment-details">
+                                <p class="date">2024-01-15 às 14:00</p>
+                                <span class="status concluded">Concluída</span>
+                            </div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="patient-info">
+                                <p class="patient-name">Mimi</p>
+                                <p class="doctor-name">Dra. Ana Costa</p>
+                            </div>
+                            <div class="appointment-details">
+                                <p class="date">2024-01-16 às 10:30</p>
+                                <span class="status scheduled">Agendada</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div id="tutores" class="content-section"><div class="page-header"><h1>Tutores</h1><button class="btn-acao" data-modal-target="#modalTutor"><i class="fas fa-plus"></i> Cadastrar Tutor</button></div><div class="table-container"><table><thead><tr><th>Nome</th><th>Email</th><th>Telefone</th><th>Ações</th></tr></thead><tbody><tr><td>João da Silva</td><td>joao.silva@email.com</td><td>(11) 98765-4321</td><td><button class="btn-sm">Editar</button><button class="btn-sm btn-danger">Excluir</button></td></tr></tbody></table></div></div>
+            <div id="pacientes" class="content-section"><div class="page-header"><h1>Pacientes</h1><button class="btn-acao" data-modal-target="#modalPaciente"><i class="fas fa-plus"></i> Cadastrar Paciente</button></div><div class="table-container"><table><thead><tr><th>Nome</th><th>Espécie</th><th>Tutor</th><th>Ações</th></tr></thead><tbody><tr><td>Rex</td><td>Cachorro</td><td>Carlos Oliveira</td><td><button class="btn-sm">Editar</button><button class="btn-sm btn-danger">Excluir</button></td></tr></tbody></table></div></div>
+            <div id="medicos" class="content-section"><div class="page-header"><h1>Médicos</h1><button class="btn-acao" data-modal-target="#modalMedico"><i class="fas fa-plus"></i> Cadastrar Médico</button></div><div class="table-container"><table><thead><tr><th>Nome</th><th>Especialidade</th><th>CRMV</th><th>Ações</th></tr></thead><tbody><tr><td>Dr. Carlos Oliveira</td><td>Clínico Geral</td><td>CRMV-SP 12345</td><td><button class="btn-sm">Editar</button><button class="btn-sm btn-danger">Excluir</button></td></tr></tbody></table></div></div>
+            <div id="consultas" class="content-section"><div class="page-header"><h1>Histórico de Consultas</h1></div><div class="table-container"><table><thead><tr><th>Data/Hora</th><th>Paciente</th><th>Médico</th><th>Status</th><th>Ações</th></tr></thead><tbody><tr><td>2024-01-16 às 10:30</td><td>Mimi</td><td>Dra. Ana Costa</td><td><span class="status scheduled">Agendada</span></td><td><button class="btn-sm">Detalhes</button></td></tr></tbody></table></div></div>
+            
+        </main>
+    </div>
+
+    <div id="modalConsulta" class="modal-overlay"><div class="modal-content"><span class="modal-close-button">&times;</span><h2>Agendar Nova Consulta</h2><form><div class="input-group"><label for="nomePet">Nome do Pet</label><input type="text" id="nomePet" required></div><div class="input-group"><label for="nomeTutorConsulta">Nome do Tutor</label><input type="text" id="nomeTutorConsulta" required></div><div class="input-group">
+                <label for="medicoConsulta">Médico Veterinário</label>
+                <select id="medicoConsulta" required>
+                    <option value="" disabled selected>Selecione um médico</option>
+                    <option value="1">Dr. Carlos Oliveira</option>
+                    <option value="2">Dra. Ana Costa</option>
+                    </select>
+            </div><div class="input-row"><div class="input-group"><label for="dataConsulta">Data</label><input type="date" id="dataConsulta" required></div><div class="input-group"><label for="horaConsulta">Hora</label><input type="time" id="horaConsulta" required></div></div><div class="input-group"><label for="motivoConsulta">Motivo da Consulta</label><textarea id="motivoConsulta" rows="3"></textarea></div><button type="submit" class="btn-salvar">Salvar Agendamento</button></form></div></div>
+
+    <div id="modalTutor" class="modal-overlay"><div class="modal-content"><span class="modal-close-button">&times;</span><h2>Cadastrar Novo Tutor</h2><form><div class="input-group"><label for="nomeTutor">Nome Completo</label><input type="text" id="nomeTutor" required></div><div class="input-group"><label for="emailTutor">Email</label><input type="email" id="emailTutor" required></div><div class="input-group"><label for="telefoneTutor">Telefone</label><input type="tel" id="telefoneTutor" required></div><button type="submit" class="btn-salvar">Salvar Tutor</button></form></div></div>
+
+    <div id="modalPaciente" class="modal-overlay"><div class="modal-content"><span class="modal-close-button">&times;</span><h2>Cadastrar Novo Paciente</h2><form><div class="input-group"><label for="nomePaciente">Nome do Paciente</label><input type="text" id="nomePaciente" required></div><div class="input-group"><label for="especiePaciente">Espécie</label><input type="text" id="especiePaciente" placeholder="Ex: Cachorro, Gato" required></div><div class="input-group"><label for="racaPaciente">Raça</label><input type="text" id="racaPaciente"></div><button type="submit" class="btn-salvar">Salvar Paciente</button></form></div></div>
+
+    <div id="modalMedico" class="modal-overlay"><div class="modal-content"><span class="modal-close-button">&times;</span><h2>Cadastrar Novo Médico</h2><form><div class="input-group"><label for="nomeMedico">Nome Completo</label><input type="text" id="nomeMedico" required></div><div class="input-group"><label for="especialidadeMedico">Especialidade</label><input type="text" id="especialidadeMedico" required></div><div class="input-group"><label for="crmvMedico">CRMV</label><input type="text" id="crmvMedico" required></div><button type="submit" class="btn-salvar">Salvar Médico</button></form></div></div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
